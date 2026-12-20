@@ -4,12 +4,14 @@ import FadeIn from "@/components/FadeIn";
 import MotionSection from "@/components/MotionSection";
 import CTABand from "@/components/CTABand";
 import WorkTile from "@/components/WorkTile";
+import SiteTile from "@/components/SiteTile";
 import { publishedProjects, type Project } from "@/data/projects";
+import { websites } from "@/data/websites";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Eight projects by Vaugn Almeida, Senior Graphic Designer: campaign, social, print, Google ad, motion and web page design for restaurant and service brands.",
+    "Eight projects and seven websites by Vaugn Almeida, Senior Graphic Designer: campaign, social, print, Google ad, motion and web page design for restaurant and service brands.",
   alternates: { canonical: "/work" },
 };
 
@@ -83,6 +85,15 @@ export default function WorkPage() {
           in California. Each page gives the brief, the decisions and what I
           delivered, and says who else worked on it.
         </p>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
+          <span>Also on this page</span>
+          <a href="#websites" className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
+            Websites <span className="text-accent">(07)</span>
+          </a>
+          <a href="#motion" className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
+            Motion
+          </a>
+        </p>
 
         <div className="mt-16 flex flex-col gap-20 lg:gap-28">
           {publishedProjects.map((p, i) => (
@@ -90,6 +101,37 @@ export default function WorkPage() {
               <CaseRow project={p} n={i + 1} />
             </FadeIn>
           ))}
+        </div>
+      </section>
+
+      <section id="websites" className="scroll-mt-16 border-t border-line">
+        <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 lg:py-28">
+          <FadeIn>
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <h2 className="mega text-[clamp(3.5rem,11vw,11rem)] text-ink lg:col-span-7">
+                Websites<span className="text-accent">.</span>
+              </h2>
+              <div className="max-w-md lg:col-span-5">
+                <p className="text-ink2">
+                  Seven websites. I designed each one in Figma. MedSync is a
+                  freelance project that I also wrote and built myself. The
+                  other six are from my work at Your SocialChef: I designed
+                  the pages and the agency&apos;s developers built them.
+                </p>
+                <p className="hover-only mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
+                  Hover a site to scroll its page
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+
+          <div className="mt-14 grid gap-x-8 gap-y-14 lg:grid-cols-2 lg:gap-y-20">
+            {websites.map((w, i) => (
+              <FadeIn key={w.id} className={i === 0 ? "lg:col-span-2" : i % 2 === 0 ? "lg:mt-16" : ""}>
+                <SiteTile site={w} n={i + 1} feature={i === 0} />
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 

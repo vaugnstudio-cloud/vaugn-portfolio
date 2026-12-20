@@ -289,6 +289,46 @@ dialog.lightbox::backdrop {
   }
 }
 
+/* ── Website tile: the page scrolls inside its browser frame ── */
+.site-page {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.1, 1);
+  will-change: transform;
+}
+.hover-only {
+  display: none;
+}
+@media (hover: hover) {
+  .hover-only {
+    display: block;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site:hover .site-page,
+  .site:focus-within .site-page {
+    transform: translateY(var(--pan, 0%));
+    transition: transform 9s cubic-bezier(0.45, 0, 0.35, 1);
+  }
+}
+/* Touch screens have no hover, so the page pans slowly by itself once the
+   tile has scrolled into view. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  html.js [data-fadein].in .site-page {
+    animation: site-pan 26s ease-in-out 1.5s infinite alternate;
+  }
+  @keyframes site-pan {
+    0%,
+    6% {
+      transform: none;
+    }
+    94%,
+    100% {
+      transform: translateY(var(--pan, 0%));
+    }
+  }
+}
+
 /* Panel swap on the For your business page (industry and service tabs). */
 @media (prefers-reduced-motion: no-preference) {
   .swap-in {
