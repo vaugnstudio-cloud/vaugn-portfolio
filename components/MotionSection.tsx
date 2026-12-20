@@ -1,82 +1,19 @@
-import { motionItems, type MotionItem } from "@/data/motion";
-import FadeIn from "@/components/FadeIn";
+import { motionItems } from "@/data/motion";
+import VideoSlot from "@/components/VideoSlot";
 
-const ASPECTS: Record<NonNullable<MotionItem["aspect"]>, string> = {
-  wide: "aspect-[16/10]",
-  square: "aspect-square",
-  tall: "aspect-[4/5]",
-  reel: "aspect-[9/16]",
-};
-
-// A motion slot: real <video> when `src` exists, otherwise a designed
-// placeholder matching ImageSlot's visual language (dashed border, mono type).
-// `showreel` plays muted loops automatically (homepage band); the default
-// renders a normal player with controls (/work#motion).
-function MotionSlot({ item, showreel = false }: { item: MotionItem; showreel?: boolean }) {
-  const aspect = ASPECTS[item.aspect ?? "wide"];
-
-  if (item.src) {
-    return (
-      <figure className={`relative w-full overflow-hidden rounded-2xl bg-raised ${aspect}`}>
-        <video
-          src={item.src}
-          poster={item.poster}
-          controls={!showreel}
-          autoPlay={showreel}
-          muted
-          loop
-          playsInline
-          preload={showreel ? "auto" : "metadata"}
-          aria-label={`${item.title}, ${item.kind}`}
-          className="h-full w-full object-cover"
-        />
-        <figcaption className="pointer-events-none absolute left-3 top-3 rounded-full bg-bg/80 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink backdrop-blur">
-          {item.title}
-        </figcaption>
-      </figure>
-    );
-  }
-
+// Client motion pieces. Each one is a poster until tapped, so the page
+// loads no video until the visitor asks for it.
+export default function MotionSection({ limit }: { limit?: number }) {
+  const items = limit ? motionItems.slice(0, limit) : motionItems;
   return (
-    <figure
-      className={`relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-line bg-surface ${aspect}`}
-      aria-label={`${item.title}, in production`}
-    >
-      <span
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-dim"
-        aria-hidden
-      >
-        <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden>
-          <path d="M0 0L12 7L0 14V0Z" />
-        </svg>
-      </span>
-      <span className="mt-1 px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
-        {item.title}
-      </span>
-      <span className="h-px w-8 bg-line" aria-hidden />
-      <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
-        {item.kind} · in production
-      </span>
-    </figure>
-  );
-}
-
-// Motion & Video section. `teaser` renders the compact homepage row (first 3);
-// the full grid lives on /work#motion.
-export default function MotionSection({ teaser = false }: { teaser?: boolean }) {
-  const items = teaser ? motionItems.slice(0, 3) : motionItems;
-  return (
-    <div
-      className={
-        teaser
-          ? "grid gap-5 sm:grid-cols-3"
-          : "grid grid-cols-2 gap-5 lg:grid-cols-4"
-      }
-    >
-      {items.map((item, i) => (
-        <FadeIn key={item.id} delay={i * 0.05}>
-          <MotionSlot item={item} showreel={teaser} />
-        </FadeIn>
+    <div className="snap-row -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+      {items.map((item) => (
+        <div key={item.id} className="w-[58%] shrink-0 snap-start sm:w-auto">
+          <VideoSlot
+            video={{ src: item.src, poster: item.poster, label: `${item.title}. ${item.kind}` }}
+            sizes="(max-width: 640px) 58vw, 220px"
+          />
+        </div>
       ))}
     </div>
   );

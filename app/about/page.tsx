@@ -1,250 +1,229 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import Portrait from "@/components/Portrait";
 import CTABand from "@/components/CTABand";
 import {
-  EMAIL,
-  mailto,
-  LINKEDIN_URL,
-  LINKEDIN_LABEL,
-  INTRO_VIDEO_SRC,
   CV_URL,
-  PORTFOLIO_PDF_URL,
+  CV_FILENAME,
+  LINKEDIN_URL,
   HIRING_FACTS,
+  PORTRAIT_SRC,
 } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Vaugn Almeida, Senior Brand & Web Designer. Senior Graphic Designer at Your SocialChef, with a background in US healthcare billing.",
+    "Vaugn Almeida is a Senior Graphic Designer at Your SocialChef, an Australian marketing agency. Campaign, social and marketing design, remote from the Philippines.",
   alternates: { canonical: "/about" },
 };
 
-const TOOLS = {
-  Design: [
-    "Figma",
-    "Framer",
-    "Webflow",
-    "Photoshop",
-    "Illustrator",
-    "InDesign",
-    "After Effects",
-    "Premiere Pro",
-    "Lightroom",
-  ],
-} as const;
+const HOW = [
+  {
+    title: "I read the brief against the brand first",
+    body: "Before I open a file I check the brief against the client's brand file and the work already approved. If they disagree, I write the question down and settle it before designing.",
+  },
+  {
+    title: "One composition, every format",
+    body: "I design the first layout so its key content sits in a shared safe area. Square, vertical and Google sizes then come from the same file without cutting the dish or the headline.",
+  },
+  {
+    title: "Files the next person can open",
+    body: "Layered files with live text, named layers and print ready exports. A date or a price change should take minutes, for me or for anyone else on the team.",
+  },
+  {
+    title: "Checked before it leaves",
+    body: "Every piece goes through the same six checks, mine included. Copy and offer details are read against the brief word for word.",
+  },
+] as const;
 
 const EXPERIENCE = [
   {
     period: "Sep 2026 to now",
-    title: "Senior Graphic Designer, Your SocialChef",
-    body: "Promoted in September 2026. Design work for client brands, plus creative review of the team's work: text and offers, layout, readability, cropping, safe zones and brand consistency. Depending on the task I give correction notes or make the changes myself.",
+    title: "Senior Graphic Designer",
+    org: "Your SocialChef, Australia (remote)",
+    body: "Campaign sets for client brands, plus creative review of the design team's work before it reaches clients. I built the team's safe zone templates and the six point check.",
   },
   {
     period: "Feb 2023 to Sep 2026",
-    title: "Brand & Web Designer, Your SocialChef",
-    body: "Campaigns, brand guides, social templates, menus, email headers, Figma web mockups and short video, across 20+ client accounts over several years. Mostly hospitality, plus healthcare and retail. Agency projects include Augello's, Tacos 'N' Tequilas, Ozmax Care, InBloom Therapy and Mekong Merchant.",
+    title: "Brand and Web Designer",
+    org: "Your SocialChef, Australia (remote)",
+    body: "Social graphics, ad creative, menus, print files and web page designs across 20+ client accounts over the period. Mostly restaurants and hospitality venues, plus healthcare and retail clients.",
   },
   {
-    period: "Mar 2022 to now",
-    title: "Independent Brand & Web Designer",
-    body: "Direct client work, including the MedSync website: visual design, copy and the Framer build. In 2026 I also designed and built my own website kits and apps.",
-  },
-  {
-    period: "Mar 2024 to Nov 2025",
-    title: "Creative Designer (part time), ACEF Enterprises",
-    body: "Brochures, banners and social graphics for a US healthcare billing company.",
-  },
-  {
-    period: "May 2023 to Dec 2025",
-    title: "Revenue Cycle Management Specialist, ChrisNGrace Inc.",
-    body: "Claims, denials and payer follow up in US healthcare billing. This is where my healthcare knowledge comes from.",
+    period: "Feb 2021 to Dec 2022",
+    title: "Brand Designer",
+    org: "Lucia's Kitchen and Pomodoro Pizza, Greater Manila Area",
+    body: "Created the visual identities for two food brands and applied them across menus, packaging, signage and social media.",
   },
 ] as const;
 
-const TRAINING = [
-  "HubSpot Social Media, completed in my own name",
-  "Google UX Design, completed through the agency account",
-  "DataCamp AI Fundamentals, completed through the agency account",
-  "Coursera HTML, CSS and JavaScript, completed through the agency account",
-  "Udemy Graphic Design Masterclass, completed through the agency account",
+const ALSO = [
+  "Freelance: the MedSync clinic website in 2025. Design, copy and Framer build.",
+  "Creative Designer, part time, ACEF Enterprises, a US healthcare billing company, 2024 to 2025. Brochures, banners and social graphics.",
+  "Revenue Cycle Management Specialist, ChrisNGrace Inc., US healthcare billing, 2023 to 2025. This is where my healthcare knowledge comes from.",
+] as const;
+
+const TOOLS = [
+  ["Design", "Photoshop, Illustrator, InDesign, Figma, Canva"],
+  ["Motion and video", "After Effects, Premiere Pro, CapCut"],
+  ["Web", "Figma for page design, Framer for builds, Webflow, HTML and CSS"],
+  ["Print", "Print ready PDF, CMYK, bleed and crop marks"],
 ] as const;
 
 export default function AboutPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-5 sm:px-8 pb-24 pt-16 sm:pt-24">
-        <FadeIn>
-          <p className="eyebrow">About</p>
-          <h1 className="display mt-3 max-w-3xl text-5xl text-ink sm:text-6xl">
-            Designer at an agency, with a background in <em>healthcare</em>.
-          </h1>
-        </FadeIn>
-        <FadeIn delay={0.08}>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={CV_URL}
-              download
-              className="rounded-full bg-accent px-7 py-3.5 font-medium text-accent-ink transition-transform hover:scale-[1.03]"
-            >
-              Download CV (PDF)
-            </a>
-            <a
-              href={PORTFOLIO_PDF_URL}
-              download
-              className="rounded-full border border-line px-7 py-3.5 text-ink2 transition-colors hover:border-ink2 hover:text-ink"
-            >
-              Portfolio PDF
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-line px-7 py-3.5 text-ink2 transition-colors hover:border-ink2 hover:text-ink"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </FadeIn>
+      <section className="mx-auto max-w-[1240px] px-5 pb-20 pt-12 sm:px-8 sm:pt-16">
+        <p className="eyebrow">About</p>
+        <h1 className="display mt-3 max-w-4xl text-5xl text-ink sm:text-6xl">
+          I design for many brands at once, and I check the work before it
+          ships.
+        </h1>
 
-        {/* Hiring snapshot — the facts a recruiter scans for first */}
-        <FadeIn delay={0.12}>
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {HIRING_FACTS.map((f) => (
-              <div key={f.label} className="bg-surface px-5 py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
-                  {f.label}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-snug text-ink">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </FadeIn>
-
-        <div className="mt-16 grid gap-12 lg:grid-cols-[2fr_3fr]">
-          <FadeIn>
-            <Portrait />
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <div className="flex flex-col gap-5 text-lg leading-relaxed text-ink2">
-              <p>
-                I&apos;m Vaugn Jasper Almeida, a brand and web designer based in
-                the Greater Manila Area. I work remotely.
-              </p>
-              <p>
-                I joined Your SocialChef, an Australian agency, in February
-                2023 as a Brand &amp; Web Designer. In September 2026 I was
-                promoted to Senior Graphic Designer. Alongside my own design
-                work, I now review creative work across the team.
-              </p>
-              <p>
-                I also worked in US healthcare billing, handling claims, denials
-                and payer follow up. It means I already know how clinics and
-                billing teams talk, which helps on healthcare projects.
-              </p>
-              <p>
-                For direct clients I design and build websites in Framer. For
-                MedSync, a psychiatry clinic in California, I did the visual
-                design, the copy and the build. I use AI tools for some
-                production steps. The direction and the decisions are mine.
-              </p>
-              <p>
-                I&apos;m open to senior remote roles in brand and web design,
-                and I take on a small number of client projects alongside.
-              </p>
+        <div className="mt-10 grid gap-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 text-lg leading-relaxed text-ink2 lg:col-span-7">
+            <p>
+              I am Vaugn Jasper Almeida, a Senior Graphic Designer based in
+              the Greater Manila Area, Philippines. I have worked remotely for
+              an Australian agency since 2023.
+            </p>
+            <p>
+              At Your SocialChef I design for restaurants, cafes and
+              hospitality venues, and for a few healthcare and retail clients.
+              One brief usually needs many pieces: feed posts, stories, Google
+              and paid social ad graphics, posters, menus, an email graphic and
+              sometimes an animated story or a web page. I design the set so
+              every piece looks like it came from that client&apos;s own
+              designer.
+            </p>
+            <p>
+              In September 2026 I was promoted to Senior Graphic Designer.
+              Since then I also review the design team&apos;s work before it
+              reaches clients. I check copy and offer details against the
+              brief, layout, readability, cropping, safe zones and brand
+              consistency, and I write correction notes or make the fixes
+              myself.
+            </p>
+            <p>
+              Outside the agency I designed, wrote and built a website for
+              MedSync, a psychiatry clinic in California. I also spent over
+              two years in US healthcare billing, so I know how clinics and
+              billing teams talk.
+            </p>
+            <p>
+              I use AI tools for some production steps, such as extending a
+              photo to fit a new ratio, retouching and some motion. Every
+              result is checked against the client&apos;s real photos and
+              finished by hand. The design decisions are mine.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-3 text-base">
+              <a
+                href={CV_URL}
+                download={CV_FILENAME}
+                className="rounded-full bg-ink px-6 py-3 font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+              >
+                Download CV
+              </a>
+              <Link
+                href="/resume"
+                className="rounded-full border border-ink/70 px-6 py-3 font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+              >
+                Read my resume
+              </Link>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-ink/70 px-6 py-3 font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+              >
+                LinkedIn
+              </a>
             </div>
-          </FadeIn>
+          </div>
+
+          <aside className="lg:col-span-5">
+            {PORTRAIT_SRC && <Portrait className="mb-6 max-w-sm" />}
+            <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+              {HIRING_FACTS.map((f) => (
+                <div key={f.label} className="bg-surface px-6 py-5">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">{f.label}</dt>
+                  <dd className="mt-1.5 leading-snug text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
 
-        {/* Intro video — hidden scaffold until a real video passes the
-            "no client would suspect AI" bar (set INTRO_VIDEO_SRC in data/site.ts). */}
-        {INTRO_VIDEO_SRC && (
-          <FadeIn className="mt-16">
-            <video
-              src={INTRO_VIDEO_SRC}
-              controls
-              preload="metadata"
-              className="w-full rounded-2xl border border-line"
-            />
+        {/* How I work */}
+        <div className="mt-20 border-t border-ink/80 pt-8">
+          <FadeIn>
+            <h2 className="display text-4xl text-ink sm:text-5xl">How I work</h2>
           </FadeIn>
-        )}
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            {HOW.map((h, i) => (
+              <li key={h.title} className="bg-surface p-6 sm:p-8">
+                <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink">{h.title}</h3>
+                <p className="mt-2 leading-relaxed text-ink2">{h.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         {/* Experience */}
-        <div className="mt-24 border-t border-line pt-16">
+        <div className="mt-20 border-t border-ink/80 pt-8">
           <FadeIn>
-            <p className="eyebrow">Experience</p>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-4xl text-ink sm:text-5xl">Experience</h2>
+              <Link href="/resume" className="text-sm text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                Full resume →
+              </Link>
+            </div>
           </FadeIn>
           <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
             {EXPERIENCE.map((e) => (
-              <FadeIn key={e.title} className="bg-surface">
-                <div className="grid gap-4 p-8 sm:grid-cols-[180px_1fr]">
-                  <span className="font-mono text-xs uppercase tracking-wider text-dim">
-                    {e.period}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-2xl text-ink">{e.title}</h3>
-                    <p className="mt-3 leading-relaxed text-ink2">{e.body}</p>
-                  </div>
+              <div key={e.title} className="grid gap-3 bg-surface p-6 sm:grid-cols-[190px_1fr] sm:p-8">
+                <p className="font-mono text-xs uppercase tracking-wider text-dim">{e.period}</p>
+                <div>
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{e.title}</h3>
+                  <p className="mt-1 text-ink">{e.org}</p>
+                  <p className="mt-3 max-w-[62ch] leading-relaxed text-ink2">{e.body}</p>
                 </div>
-              </FadeIn>
+              </div>
             ))}
           </div>
-        </div>
-
-        {/* Tools */}
-        <div className="mt-24 border-t border-line pt-16">
-          <FadeIn>
-            <p className="eyebrow">Tools</p>
-          </FadeIn>
-          <div className="mt-8 grid gap-6">
-            {Object.entries(TOOLS).map(([group, tools]) => (
-              <FadeIn key={group}>
-                <div className="rounded-2xl border border-line bg-surface p-8">
-                  <h3 className="font-display text-xl text-ink">{group}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink2"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </FadeIn>
+          <ul className="mt-6 grid max-w-3xl gap-2 text-[15px] leading-relaxed text-ink2">
+            {ALSO.map((a) => (
+              <li key={a} className="flex gap-2.5">
+                <span aria-hidden className="mt-[0.62em] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                {a}
+              </li>
             ))}
-          </div>
-          <FadeIn>
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-dim">
-              Training: {TRAINING.join(". ")}.
-            </p>
-          </FadeIn>
+          </ul>
         </div>
 
-        {/* Quiet links */}
-        <FadeIn className="mt-16">
-          <div className="flex flex-wrap gap-6 text-sm text-dim">
-            <a
-              href={mailto()}
-              className="transition-colors hover:text-ink"
-            >
-              {EMAIL}
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              {LINKEDIN_LABEL}
-            </a>
-            <a href={CV_URL} className="transition-colors hover:text-ink">
-              CV (PDF)
-            </a>
-          </div>
-        </FadeIn>
+        {/* Tools and training */}
+        <div className="mt-20 border-t border-ink/80 pt-8">
+          <FadeIn>
+            <h2 className="display text-4xl text-ink sm:text-5xl">Tools and training</h2>
+          </FadeIn>
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            {TOOLS.map(([k, v]) => (
+              <div key={k} className="bg-surface p-6">
+                <dt className="eyebrow">{k}</dt>
+                <dd className="mt-2 leading-relaxed text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-ink2">
+            Bachelor of Science in Industrial Engineering, Polytechnic
+            University of the Philippines, 2020. Social Media Certification
+            from HubSpot Academy. Courses completed: Google UX Design, a
+            graphic design masterclass on Udemy, HTML, CSS and JavaScript on
+            Coursera, and AI Fundamentals on DataCamp.
+          </p>
+        </div>
       </section>
 
       <CTABand />

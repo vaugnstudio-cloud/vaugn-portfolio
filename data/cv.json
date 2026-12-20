@@ -1,0 +1,131 @@
+{
+  "NAME": "Vaugn Jasper Almeida",
+  "CONTACT": {
+    "place": "Greater Manila Area, Philippines (GMT+8)",
+    "email": "vaugn.studio@gmail.com",
+    "phone": "+63 909 203 0913",
+    "site": "vaugn-portfolio.vercel.app",
+    "linkedin": "linkedin.com/in/vaugn-almeida"
+  },
+  "EXPERIENCE": [
+    {
+      "role": "Senior Graphic Designer",
+      "org": "Your SocialChef, Australia (Remote)",
+      "dates": "Sep 2026 to Present",
+      "note": "Marketing agency for restaurants, cafes and hospitality venues. Full time. Promoted from Brand and Web Designer.",
+      "bullets": [
+        "Design complete campaign sets from a single brief: feed posts, stories, Google post graphics, posters, menus and email graphics, each in the client's own typography and colour.",
+        "Review the design team's creative work before it goes to clients: copy and offer details against the brief, layout, readability, cropping, platform safe zones and brand consistency. Write correction notes or make the fixes directly.",
+        "Built the team's safe zone templates for four formats (story, reel, feed and Google post) and a six point check that every piece passes before delivery.",
+        "Produce animated stories and short reels from approved static designs, with text animation in After Effects kept as live, editable type.",
+        "Recent campaigns: JUNK Christmas, 10 poster designs, 6 of them also as stories, and 3 reels. General Chicken Co. Christmas, 4 window decals and 3 posters as print ready PDFs, plus 15 digital pieces. Coffee N Chaos December content, 4 posters, 3 stories, Google versions and a motion piece."
+      ]
+    },
+    {
+      "role": "Brand and Web Designer",
+      "org": "Your SocialChef, Australia (Remote)",
+      "dates": "Feb 2023 to Sep 2026",
+      "bullets": [
+        "Designed social media graphics, paid social and Google ad creative, campaign layouts, menus and print files across 20+ client accounts over the period, mostly Australian restaurants and hospitality venues, plus healthcare and retail clients.",
+        "Augello's (Italian restaurant, Melbourne): pinned post series, 33 Google Performance Max graphics (11 headlines in 3 ratios, each cropped from the full size photo) and the What's On web page, designed in Figma for desktop and mobile and handed to a developer.",
+        "Tacos 'N' Tequilas (Mexican kitchen and bar, Victoria, Australia): wrote a one page brand guide that settled a conflict between the client's brand file and the agency brief, then built a nine tile Instagram grid and a campaign in 3 variations and 3 formats from it.",
+        "Designed website page layouts in Figma for agency clients in hospitality and healthcare, handed to developers for the build.",
+        "Delivered layered PSD source files with live text and print ready PDFs (CMYK, bleed and crop marks) so other designers and printers can pick the work up without rebuilding it."
+      ]
+    },
+    {
+      "role": "Brand Designer",
+      "org": "Lucia's Kitchen and Pomodoro Pizza, Greater Manila Area, Philippines",
+      "dates": "Feb 2021 to Dec 2022",
+      "bullets": [
+        "Created the visual identities for two food brands and applied them across menus, packaging, signage and social media."
+      ]
+    }
+  ],
+  "PROJECTS": [
+    {
+      "role": "MedSync Mental Health, psychiatry clinic, California, US",
+      "org": "Freelance project (Remote)",
+      "dates": "2025",
+      "bullets": [
+        "Designed, wrote and built the clinic's website in Framer: page structure, visual design, typography and colour palette, website copy and the responsive build. Live at https://medsyncmentalhealth.com",
+        "The client has returned for paid updates in 2026."
+      ]
+    }
+  ],
+  "ADDITIONAL": [
+    "Creative Designer (part time), ACEF Enterprises, US healthcare billing company (Remote), Mar 2024 to Nov 2025. Brochures, roll up banners, business cards and social graphics.",
+    "Revenue Cycle Management Specialist, ChrisNGrace Inc., US healthcare billing (Remote), May 2023 to Dec 2025. Claims follow up and payer coordination for clinics. This is the background I bring to healthcare design projects."
+  ],
+  "EDUCATION": [
+    "Bachelor of Science in Industrial Engineering, Polytechnic University of the Philippines, 2020"
+  ],
+  "CERTS": [
+    "Social Media Certification, HubSpot Academy",
+    "Courses completed: Google UX Design, Graphic Design Masterclass (Udemy), HTML, CSS and JavaScript (Coursera), AI Fundamentals (DataCamp)"
+  ],
+  "VERSIONS": {
+    "cv": {
+      "file": "cv",
+      "headline": "Senior Graphic Designer | Campaign, Social and Marketing Design",
+      "summary": "Senior Graphic Designer with 5+ years in design, including close to four years at Your SocialChef, an Australian marketing agency for restaurants and hospitality venues. I design complete campaign sets from a single brief: social posts and stories, Google and paid social ad graphics, posters, menus, email graphics, animated stories and web page layouts, each in the client's own brand. I also review the design team's work before it reaches clients. Based in the Philippines (GMT+8), working remotely in Australian business hours since 2023.",
+      "skills": [
+        [
+          "Design",
+          "Adobe Creative Cloud (Photoshop, Illustrator, InDesign), Figma, Canva. Typography, layout, brand guidelines and brand consistency, campaign design, social media graphics, paid social (Meta) and Google ad creative, email graphics, menus and posters, templates, resizing and adapting designs across formats."
+        ],
+        [
+          "Print production",
+          "Print ready PDF, CMYK, bleed and crop marks, layered PSD files with live text."
+        ],
+        [
+          "Motion and video",
+          "After Effects, Premiere Pro, CapCut. Animated stories, reels and text animation."
+        ],
+        [
+          "Web",
+          "Web page design in Figma with developer handoff, Framer (design and build), Webflow, HTML and CSS."
+        ],
+        [
+          "AI tools in production",
+          "Photoshop Generative Fill, Adobe Firefly and Magnific for extending and retouching photos, with every result checked and finished by hand."
+        ],
+        [
+          "Ways of working",
+          "Creative review and quality control, attention to detail, organised source files and file naming, several brands and projects at once on tight deadlines, working independently in a remote team across time zones."
+        ]
+      ]
+    },
+    "marketing": {
+      "file": "cv-marketing-digital",
+      "headline": "Senior Graphic Designer | Marketing and Digital Design",
+      "summary": "Senior Graphic Designer with 5+ years in design, including close to four years at Your SocialChef, an Australian marketing agency. I design multi channel marketing campaigns from a single brief: paid social and Google ad creative, organic social posts and stories, email graphics, landing and web page layouts in Figma, and short motion pieces, each in the client's own brand. I also review the design team's work before it reaches clients. Based in the Philippines (GMT+8), working remotely in Australian business hours since 2023.",
+      "skills": [
+        [
+          "Marketing design",
+          "Paid social (Meta) and Google ad creative, organic social media graphics, email graphics, campaign design across formats and ratios, resizing and adapting designs, landing and web page layouts, brand guidelines and brand consistency, templates."
+        ],
+        [
+          "Tools",
+          "Figma, Adobe Creative Cloud (Photoshop, Illustrator, InDesign), Canva, Framer, Webflow, HTML and CSS."
+        ],
+        [
+          "Motion and video",
+          "After Effects, Premiere Pro, CapCut. Animated stories, reels and text animation."
+        ],
+        [
+          "Print production",
+          "Print ready PDF, CMYK, bleed and crop marks, layered PSD files with live text."
+        ],
+        [
+          "AI tools in production",
+          "Photoshop Generative Fill, Adobe Firefly and Magnific for extending and retouching photos, with every result checked and finished by hand."
+        ],
+        [
+          "Ways of working",
+          "Creative review and quality control, attention to detail, organised source files and file naming, several brands and projects at once on tight deadlines, developer handoff, working independently in a remote team across time zones."
+        ]
+      ]
+    }
+  }
+}

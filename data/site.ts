@@ -29,12 +29,17 @@ export const CAL_LINK =
 // until a real file is added (must pass the "no client would suspect AI" bar).
 export const INTRO_VIDEO_SRC: string | undefined = undefined;
 
-// Portrait photo (undefined → designed placeholder, no failed requests).
-export const PORTRAIT_SRC: string | undefined = "/images/vaugn-photo.jpg";
+// Portrait photo. Left undefined on purpose (December 2026): the earlier
+// image was a stylised picture with sunglasses, and reviewers read it as
+// generated. Set this to a plain, real photo and the About page shows it.
+export const PORTRAIT_SRC: string | undefined = undefined;
 
-// Downloadable CV, copied to public/.
+// Downloadable CV (scripts/make-cv.mjs → public/cv.pdf). One column, static
+// fonts, tagged: the same file works for people and for upload forms.
 export const CV_URL = "/cv.pdf";
-// One column version for upload forms and screening software.
+// Name the browser saves the file under.
+export const CV_FILENAME = "Vaugn-Almeida-Senior-Graphic-Designer-CV.pdf";
+// Kept so old links keep working. Same file as CV_URL.
 export const CV_PLAIN_URL = "/cv-plain.pdf";
 
 // Portfolio deck for applications that ask for a file upload
@@ -42,22 +47,27 @@ export const CV_PLAIN_URL = "/cv-plain.pdf";
 export const PORTFOLIO_PDF_URL = "/portfolio.pdf";
 
 // Availability line: header, footer, contact.
-export const AVAILABILITY = "Open to senior roles and select client projects";
+export const AVAILABILITY = "Open to senior graphic, marketing and digital design roles";
+
+// One title everywhere: the real job title.
+export const JOB_TITLE = "Senior Graphic Designer";
+export const TAGLINE = "Campaign, social and marketing design for hospitality and service brands.";
 
 // The facts a hiring manager scans for before reading anything else.
 export const HIRING_FACTS = [
-  { label: "Now", value: "Senior Graphic Designer at Your SocialChef, an Australian agency, since September 2026" },
-  { label: "Looking for", value: "A senior brand and web design role, full time or long term contract, remote" },
-  { label: "Based", value: "Greater Manila Area, GMT+8. Overlaps Australian hours" },
-  { label: "Tools", value: "Figma, Framer, Photoshop, Illustrator, InDesign, After Effects" },
+  { label: "Now", value: "Senior Graphic Designer at Your SocialChef, an Australian marketing agency" },
+  { label: "Looking for", value: "A senior graphic, marketing or digital design role. Remote, full time" },
+  { label: "Based", value: "Greater Manila Area, Philippines, GMT+8. I work Australian business hours" },
+  { label: "Tools", value: "Photoshop, Illustrator, InDesign, Figma, After Effects, Framer" },
 ] as const;
 
 // Real numbers only. Counts that are not reconciled yet (websites, apps)
 // stay off the site until they are.
 export const STATS = [
-  { value: "20+", label: "Client accounts, across several years" },
-  { value: "2023", label: "Joined Your SocialChef" },
+  { value: "20+", label: "Client accounts, over several years" },
+  { value: "5+", label: "Years in design" },
+  { value: "2023", label: "Joined an Australian agency, remote" },
   { value: "2026", label: "Promoted to Senior Graphic Designer" },
 ] as const;
 
-export const RESPONSE_PROMISE = "I usually reply within two working days";
+export const RESPONSE_PROMISE = "I usually reply within one working day";

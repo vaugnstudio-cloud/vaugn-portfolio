@@ -1,78 +1,55 @@
-// Motion & video work. Items without `src` render as designed placeholder
-// slots; items with `src` play inline. Client pieces come first and play as
-// silent web copies (their music is licensed for the client's channels).
-// Studio reels are labelled honestly: art direction, prompting and edit
-// selection are mine; the footage is made with AI tools.
+// Motion work. Client pieces only. Every item plays on tap as a silent web
+// copy, because the music is licensed for the client's channels.
 
 export interface MotionItem {
   id: string;
   title: string;
-  kind: string; // e.g. "Client story · The Hill" | "Studio reel"
-  aspect?: "wide" | "square" | "tall" | "reel"; // reel = 9:16
-  src?: string; // undefined → designed placeholder slot
-  poster?: string;
+  kind: string; // e.g. "Animated story · The Hill"
+  src: string;
+  poster: string;
 }
 
 export const motionItems: MotionItem[] = [
   {
+    id: "junk-reel-phone",
+    title: "The phone that scrolls the campaign",
+    kind: "Reel · JUNK",
+    src: "/videos/dec/junk-reel-phone.mp4",
+    poster: "/images/dec-motion/junk-reel-phone.jpg",
+  },
+  {
+    id: "augellos-xmas-story-2",
+    title: "Your Christmas table is waiting",
+    kind: "Animated story · Augello's",
+    src: "/videos/dec/augellos-xmas-story-2.mp4",
+    poster: "/images/dec-motion/augellos-xmas-story-2.jpg",
+  },
+  {
+    id: "cnc-motion-1",
+    title: "The room",
+    kind: "Motion piece · Coffee N Chaos",
+    src: "/videos/dec/cnc-motion-1.mp4",
+    poster: "/images/dec-motion/cnc-motion-1.jpg",
+  },
+  {
+    id: "junk-reel-stickers",
+    title: "Sticker cut outs on the beat",
+    kind: "Reel · JUNK",
+    src: "/videos/dec/junk-reel-stickers.mp4",
+    poster: "/images/dec-motion/junk-reel-stickers.jpg",
+  },
+  {
+    id: "gcco-xmas-reel",
+    title: "The turkey is served",
+    kind: "Reel · General Chicken Co.",
+    src: "/videos/dec/gcco-xmas-reel.mp4",
+    poster: "/images/dec-motion/gcco-xmas-reel.jpg",
+  },
+  {
     id: "the-hill-wine",
     title: "Seniors Lunch, the wine pour",
-    kind: "Client story · The Hill",
-    aspect: "reel",
+    kind: "Animated story · The Hill",
     src: "/videos/the-hill/sl-story-2.mp4",
     poster: "/images/the-hill/sl-story-2-poster.jpg",
-  },
-  {
-    id: "the-hill-lunch",
-    title: "Lunch at The Hill",
-    kind: "Client story · The Hill",
-    aspect: "reel",
-    src: "/videos/the-hill/lh-story-1.mp4",
-    poster: "/images/the-hill/lh-story-1-poster.jpg",
-  },
-  {
-    id: "augellos-reel",
-    title: "Augello's reel",
-    kind: "Client reel · Augello's",
-    aspect: "reel",
-    src: "/videos/augellos-reel.mp4",
-    poster: "/images/recent/augellos-reel-poster.jpg",
-  },
-  {
-    id: "tnt-follower-story",
-    title: "Modern Mexican, animated story",
-    kind: "Client story · Tacos 'N' Tequilas",
-    aspect: "reel",
-    src: "/videos/tnt-follower-story.mp4",
-    poster: "/images/recent/tnt-follower-story-poster.jpg",
-  },
-  {
-    id: "cnc-reel",
-    title: "Coffee N Chaos, reel",
-    kind: "Client reel · Coffee N Chaos",
-    aspect: "reel",
-    src: "/videos/cnc/reel.mp4",
-    poster: "/images/cnc/reel-poster.jpg",
-  },
-  {
-    id: "reel-steak",
-    title: "Cast iron ribeye",
-    kind: "Studio reel",
-    aspect: "reel",
-    src: "/videos/reel-steak.mp4",
-  },
-  {
-    id: "reel-burger",
-    title: "Smash burger",
-    kind: "Studio reel",
-    aspect: "reel",
-    src: "/videos/reel-burger.mp4",
-  },
-  {
-    id: "reel-ramen",
-    title: "Tonkotsu ramen",
-    kind: "Studio reel",
-    aspect: "reel",
-    src: "/videos/reel-ramen.mp4",
   },
 ];

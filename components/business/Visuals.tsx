@@ -97,7 +97,7 @@ export function OneIdeaEverySize() {
         <Link href="/work/the-hill" className="text-ink underline decoration-line underline-offset-4 hover:text-accent">
           The Hill
         </Link>{" "}
-        at my agency, Your SocialChef.
+        at Your SocialChef, the agency I work for.
       </figcaption>
     </figure>
   );
@@ -144,7 +144,7 @@ export function MonthOfPosts() {
         <Link href="/work/tacos-n-tequilas" className="text-ink underline decoration-line underline-offset-4 hover:text-accent">
           Tacos &apos;N&apos; Tequilas
         </Link>{" "}
-        at my agency.
+        at the agency I work for.
       </figcaption>
     </figure>
   );

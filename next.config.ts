@@ -35,8 +35,19 @@ const nextConfig: NextConfig = {
   // The old restaurant pitch page (Nov 2026: freelance avoids restaurant work
   // that overlaps the agency role) sends visitors to the case archive. Not
   // permanent, so the page can come back if the policy changes.
+  // December 2026: the site is a hiring portfolio. The freelance pages other
+  // than /for-business are parked: their files stay in the repo and these
+  // temporary redirects send old links to the freelance page. Remove a line
+  // to bring a page back.
   async redirects() {
-    return [{ source: "/hospitality", destination: "/work", permanent: false }];
+    return [
+      { source: "/hospitality", destination: "/work", permanent: false },
+      { source: "/services", destination: "/for-business", permanent: false },
+      { source: "/healthcare", destination: "/for-business", permanent: false },
+      { source: "/resources", destination: "/for-business", permanent: false },
+      { source: "/insights", destination: "/for-business", permanent: false },
+      { source: "/insights/:slug", destination: "/for-business", permanent: false },
+    ];
   },
   async headers() {
     return [

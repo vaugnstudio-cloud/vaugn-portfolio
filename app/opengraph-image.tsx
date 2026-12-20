@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
-// Social share card: matches the November 2026 "proof sheet" direction
-// (paper, ink, cobalt). No client artwork, same rule as the site header.
-export const alt = "Vaugn Almeida, Senior Brand & Web Designer";
+// Social share card: paper, ink and cobalt, type only, so it reads at any
+// size a chat app or a search result shows it.
+export const alt = "Vaugn Almeida, Senior Graphic Designer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,8 +32,8 @@ export default function OpengraphImage() {
             textTransform: "uppercase",
           }}
         >
-          <span>Senior Brand &amp; Web Designer</span>
-          <span>Greater Manila Area · Remote</span>
+          <span>Senior Graphic Designer</span>
+          <span>Remote · Philippines</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
             <span style={{ color: "#2A3BD6" }}>.</span>
           </div>
           <div style={{ marginTop: 34, color: "#46453F", fontSize: 36 }}>
-            Campaigns, brand guides and websites.
+            Campaign, social and marketing design.
           </div>
         </div>
         <div style={{ display: "flex", color: "#2A3BD6", fontSize: 26 }}>

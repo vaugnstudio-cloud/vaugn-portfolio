@@ -4,21 +4,12 @@ import { useState } from "react";
 import { EMAIL, mailto, FORMSPREE_ID } from "@/data/site";
 
 const NEED_OPTIONS = [
-  "Hiring / role opportunity",
-  "Brand + Website",
-  "Website only",
-  "Landing page",
-  "Ongoing design / retainer",
-  "Other",
+  "A full time role",
+  "A contract or part time role",
+  "A freelance project",
+  "Something else",
 ] as const;
 
-const BUDGET_OPTIONS = [
-  "Not sure yet",
-  "Under USD 2,000",
-  "USD 2,000 to 5,000",
-  "USD 5,000 to 10,000",
-  "Over USD 10,000",
-] as const;
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -36,9 +27,8 @@ export default function ContactForm() {
       const body = [
         `Name: ${data.get("name") ?? ""}`,
         `Email: ${data.get("email") ?? ""}`,
-        `Company/practice: ${data.get("company") ?? ""}`,
+        `Company: ${data.get("company") ?? ""}`,
         `Need: ${data.get("need") ?? ""}`,
-        `Budget (client projects): ${data.get("budget") ?? "not given"}`,
         "",
         `${data.get("message") ?? ""}`,
       ].join("\n");
@@ -69,8 +59,8 @@ export default function ContactForm() {
         </p>
         <p className="mt-3 text-ink2">
           {FORMSPREE_ID
-            ? "I usually reply within two working days, with a clear next step."
-            : `Your mail app should have opened with everything filled in. Press send and I usually reply within two working days. Nothing opened? Email me directly at ${EMAIL}.`}
+            ? "Your message is with me. I will reply by email."
+            : `Your mail app should have opened with everything filled in. Press send and I will reply by email. Nothing opened? Email me directly at ${EMAIL}.`}
         </p>
       </div>
     );
@@ -103,13 +93,13 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="cf-company" className="eyebrow">Company / practice</label>
-        <input id="cf-company" name="company" type="text" placeholder="Business name" className={`mt-2 ${field}`} />
+        <label htmlFor="cf-company" className="eyebrow">Company</label>
+        <input id="cf-company" name="company" type="text" placeholder="Company name" className={`mt-2 ${field}`} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf-need" className="eyebrow">What do you need?</label>
+          <label htmlFor="cf-need" className="eyebrow">What is it about?</label>
           <select id="cf-need" name="need" required defaultValue="" className={`mt-2 ${field}`}>
             <option value="" disabled>Select one</option>
             {NEED_OPTIONS.map((o) => (
@@ -117,25 +107,16 @@ export default function ContactForm() {
             ))}
           </select>
         </div>
-        <div>
-          <label htmlFor="cf-budget" className="eyebrow">Budget in USD (client projects)</label>
-          <select id="cf-budget" name="budget" defaultValue="" className={`mt-2 ${field}`}>
-            <option value="" disabled>Select one (optional)</option>
-            {BUDGET_OPTIONS.map((o) => (
-              <option key={o} value={o}>{o}</option>
-            ))}
-          </select>
-        </div>
       </div>
 
       <div>
-        <label htmlFor="cf-message" className="eyebrow">Tell me about it</label>
+        <label htmlFor="cf-message" className="eyebrow">Message</label>
         <textarea
           id="cf-message"
           name="message"
           required
           rows={5}
-          placeholder="Hiring? Tell me about the role. Building? What is it, who's it for, and when do you want it live?"
+          placeholder="The role, the team and how you would like to take it forward."
           className={`mt-2 ${field}`}
         />
       </div>
@@ -143,7 +124,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-2 rounded-full bg-accent px-7 py-3.5 font-medium text-accent-ink transition-transform hover:scale-[1.02] disabled:opacity-60"
+        className="mt-2 justify-self-start rounded-full bg-ink px-7 py-3.5 font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>

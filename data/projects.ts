@@ -19,6 +19,7 @@
 // The five selected cases live in data/cases.ts (November 2026 rewrite).
 
 import { selectedCases } from "@/data/cases";
+import { decemberCases } from "@/data/cases-dec";
 import type { VideoAsset } from "@/components/VideoSlot";
 
 export type ProjectType =
@@ -47,13 +48,22 @@ export interface CaseStudySection {
 }
 
 export interface CaseStudy {
+  /** Who the client is and the situation, in one or two sentences. */
+  context?: string;
   problem: string; // rendered as "The brief"
+  /** What the work had to achieve. */
+  objectives?: string[];
+  /** Fixed rules the work had to respect (brand, photography, formats). */
+  constraints?: string[];
   role: string[]; // rendered as "My part"
   strategy?: string; // rendered as "Approach"
+  /** The two to four choices that shaped the work, each with its reason. */
+  decisions?: { title: string; body: string }[];
   designSystem?: { body: string; images: ImageAsset[] };
   execution: CaseStudySection[];
-  // Only real, verifiable outcomes, never invented metrics.
-  outcome?: { body: string; liveUrl?: string };
+  // Only real, verifiable outcomes, never invented metrics. "facts" are
+  // counts of what was delivered, each one checkable against the files.
+  outcome?: { body: string; liveUrl?: string; facts?: string[] };
 }
 
 /** Homepage "Selected work" plate. Artwork lives in the body, never the header. */
@@ -68,6 +78,16 @@ export interface Showcase {
   part: string; // "My part", in one or two sentences
   formats: string;
   images: ShowcaseImage[];
+}
+
+export interface WorkTileSpec {
+  bg: string; // the client's brand colour
+  fg: string; // title colour on it
+  chip: string; // tag colour
+  /** Three posters: left, centre, right. */
+  fan?: [string, string, string];
+  /** A web project: one desktop capture and one phone capture. */
+  screen?: { desktop: string; phone: string };
 }
 
 export interface GalleryChapter {
@@ -103,13 +123,19 @@ export interface Project {
   url?: string; // live site, where applicable
   /** Exact relationship line, e.g. "Agency work through Your SocialChef". */
   credit?: string;
+  /** Who else worked on it, in neutral words. */
+  team?: string;
+  tools?: string[];
   showcase?: Showcase;
+  /** Home and work page tile: the client's own colours and the posters shown. */
+  tile?: WorkTileSpec;
   caseStudy?: CaseStudy;
   gallery?: Gallery;
 }
 
 export const projects: Project[] = [
   // ══ TIER 1 — FULL CASE STUDIES ═══════════════════════════
+  ...decemberCases,
   ...selectedCases,
 
   {
@@ -1337,14 +1363,58 @@ export const productWork = projects.filter((p) => p.type === "product");
 export const branding = projects.filter((p) => p.type === "branding");
 export const graphicDesign = projects.filter((p) => p.type === "graphic-design");
 export const moreProjects = projects.filter((p) => p.type === "project");
-export const detailProjects = projects; // every project has a detail page
+// December 2026: the site is a hiring portfolio, so only a curated set is
+// built and listed. Every other project stays in this file, so nothing is
+// lost and any of them can be published again by adding its id here.
+// The order here is the order on the home page, the work page and the
+// previous and next links.
+export const PUBLISHED_IDS = [
+  "junk-christmas",
+  "coffee-n-chaos",
+  "victorias-pizza",
+  "augellos-christmas",
+  "gcco-christmas",
+  "medsync",
+  "the-hill",
+  "your-socialchef",
+] as const;
+export const publishedProjects: Project[] = PUBLISHED_IDS.map(
+  (id) => projects.find((p) => p.id === id)!,
+);
+export const archivedProjects = projects.filter(
+  (p) => !(PUBLISHED_IDS as readonly string[]).includes(p.id),
+);
+// Pages that stay reachable by direct link only, because the freelance page
+// (/for-business, data/business.ts) links to them. They are not listed on the
+// home or work pages, are left out of the sitemap and are marked noindex.
+export const LINK_ONLY_IDS = [
+  // Earlier cases, replaced on the home and work pages in December 2026.
+  "tacos-n-tequilas",
+  "augellos",
+  "ozmax-care",
+  "inbloom-therapy",
+  "plumbyourway",
+  "eclat-kit",
+  "lumiere-kit",
+  "maison-kit",
+  "esprit-kit",
+  "averis-rcm-kit",
+  "dental-clinic-branding",
+  "wellness-medspa-branding",
+  "fitness-studio-branding",
+  "social-media-systems",
+] as const;
+export const linkOnlyProjects = projects.filter((p) =>
+  (LINK_ONLY_IDS as readonly string[]).includes(p.id),
+);
+export const isPublished = (id: string) =>
+  (PUBLISHED_IDS as readonly string[]).includes(id);
+export const detailProjects = [...publishedProjects, ...linkOnlyProjects]; // pages that are built
 // Homepage "Selected work": cases with a showcase plate, in showcase order
-export const featuredProjects = projects
-  .filter((p) => p.showcase)
-  .sort((a, b) => a.showcase!.order - b.showcase!.order);
+export const featuredProjects = publishedProjects.filter((p) => p.tile);
 // Homepage "Branding" section — the four featured niche concepts
 export const featuredBranding = branding.filter((p) => p.featured);
 
 export function getProject(id: string): Project | undefined {
-  return projects.find((p) => p.id === id);
+  return detailProjects.find((p) => p.id === id);
 }

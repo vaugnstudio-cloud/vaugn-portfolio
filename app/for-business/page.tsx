@@ -140,7 +140,7 @@ export default function ForBusinessPage() {
           <Heading
             eyebrow="See it in action"
             title={<>Real work, <em>real campaigns</em></>}
-            line="Two quick examples from my agency work, so you can picture it for your business."
+            line="Two quick examples from my work at an agency, so you can picture it for your business."
           />
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
             <FadeIn>

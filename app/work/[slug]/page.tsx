@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   detailProjects,
+  publishedProjects,
   getProject,
+  isPublished,
   type Project,
   type ImageAsset,
 } from "@/data/projects";
@@ -12,7 +15,8 @@ import ImageSlot from "@/components/ImageSlot";
 import VideoSlot, { type VideoAsset } from "@/components/VideoSlot";
 import CTABand from "@/components/CTABand";
 
-// Prerender every case-study and graphic-design page at build time.
+// Prerender the five published cases, plus the older pages the freelance
+// page still links to. Nothing else is built.
 export function generateStaticParams() {
   return detailProjects.map((p) => ({ slug: p.id }));
 }
@@ -27,12 +31,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+  const published = isPublished(project.id);
   return {
-    title: project.title,
+    title: published ? `${project.title}: case study` : project.title,
     description: project.headline,
+    alternates: { canonical: `/work/${project.id}` },
+    // Older pages stay reachable by link but out of search results.
+    robots: published ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${project.title} · Vaugn Almeida`,
       description: project.headline,
+      url: `/work/${project.id}`,
+      images: project.coverImage ? [{ url: project.coverImage, alt: `${project.title}: selected work` }] : undefined,
     },
   };
 }
@@ -54,6 +64,13 @@ const TILE_COLS: Record<number, string> = {
   1: "max-w-xl",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",
+  4: "grid-cols-2 lg:grid-cols-4",
+  5: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
+  6: "grid-cols-2 sm:grid-cols-3",
+};
+const PHONE_COLS: Record<number, string> = {
+  4: "grid-cols-2 sm:grid-cols-4",
+  5: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
 };
 
 function ImageGrid({ images }: { images: ImageAsset[] }) {
@@ -101,7 +118,7 @@ function ImageGrid({ images }: { images: ImageAsset[] }) {
           g.fam === "tile"
             ? (TILE_COLS[n] ?? "grid-cols-2 lg:grid-cols-4")
             : g.fam === "phone"
-              ? "max-w-3xl grid-cols-2 sm:grid-cols-3"
+              ? (PHONE_COLS[n] ?? "max-w-3xl grid-cols-2 sm:grid-cols-3")
               : g.fam === "landscape"
                 ? n === 1
                   ? "max-w-3xl"
@@ -149,6 +166,19 @@ function SectionHead({ n, title }: { n: string; title: string }) {
   );
 }
 
+function Bullets({ items, large = false }: { items: string[]; large?: boolean }) {
+  return (
+    <ul className={`grid max-w-[62ch] ${large ? "mt-6 gap-3" : "mt-4 gap-2.5"}`}>
+      {items.map((r) => (
+        <li key={r} className={`flex gap-3 leading-relaxed text-ink2 ${large ? "text-lg" : ""}`}>
+          <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+          {r}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Note({ children }: { children: React.ReactNode }) {
   return (
     <aside className="rounded-2xl border border-line bg-surface p-5">
@@ -159,11 +189,23 @@ function Note({ children }: { children: React.ReactNode }) {
 }
 
 function PrevNext({ current }: { current: Project }) {
-  const idx = detailProjects.findIndex((p) => p.id === current.id);
-  const prev = detailProjects[(idx - 1 + detailProjects.length) % detailProjects.length];
-  const next = detailProjects[(idx + 1) % detailProjects.length];
+  const list = publishedProjects;
+  const idx = list.findIndex((p) => p.id === current.id);
+  // Older pages are not part of the set: they only link back to it.
+  if (idx === -1) {
+    return (
+      <Link
+        href="/work"
+        className="inline-flex items-center gap-2 rounded-full border border-ink/70 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+      >
+        <span aria-hidden>←</span> Selected work
+      </Link>
+    );
+  }
+  const prev = list[(idx - 1 + list.length) % list.length];
+  const next = list[(idx + 1) % list.length];
   return (
-    <nav aria-label="More projects" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+    <nav aria-label="More case studies" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
       {[
         { p: prev, label: "← Previous" },
         { p: next, label: "Next →" },
@@ -185,11 +227,80 @@ function PrevNext({ current }: { current: Project }) {
   );
 }
 
-/* ── Case header: shared by both templates ───────────────── */
-function CaseHeader({ project, intro }: { project: Project; intro: string }) {
+// Last outcome fact stretches over the cells left in its row, so the
+// bordered grid never shows an empty cell.
+const FACT_SPAN: Record<number, string> = {
+  1: "lg:col-span-1",
+  2: "lg:col-span-2",
+  3: "lg:col-span-3",
+  4: "lg:col-span-4",
+};
+
+/* ── Fact list: beside the title on desktop, under the artwork on phones,
+   so the first thing a phone shows after the title is the work itself. */
+function CaseFacts({ project, className = "" }: { project: Project; className?: string }) {
   const credit =
     project.credit ??
     (project.provenance ? project.provenance : project.type === "product" ? "Own product" : undefined);
+  const tools = project.tools ?? project.gallery?.tools;
+  return (
+    <dl className={`content-start gap-5 text-[15px] ${className}`}>
+        <div>
+          <dt className="eyebrow">Client</dt>
+          <dd className="mt-1.5 text-ink">
+            {project.client}
+            <span className="text-dim"> · {project.year}</span>
+          </dd>
+        </div>
+        {credit && (
+          <div>
+            <dt className="eyebrow">How I worked on it</dt>
+            <dd className="mt-1.5 text-ink2">{credit}</dd>
+          </div>
+        )}
+        {project.team && (
+          <div>
+            <dt className="eyebrow">Team</dt>
+            <dd className="mt-1.5 text-ink2">{project.team}</dd>
+          </div>
+        )}
+        {tools && tools.length > 0 && (
+          <div>
+            <dt className="eyebrow">Tools</dt>
+            <dd className="mt-1.5 text-ink2">{tools.join(", ")}</dd>
+          </div>
+        )}
+        <div>
+          <dt className="eyebrow">Delivered</dt>
+          <dd className="mt-1.5">
+            <ul className="grid gap-1 text-ink2">
+              {project.deliverables.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        {project.url && (
+          <div>
+            <dt className="sr-only">Live site</dt>
+            <dd>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/70 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+              >
+                Visit the live site ↗
+              </a>
+            </dd>
+          </div>
+        )}
+    </dl>
+  );
+}
+
+/* ── Case header: shared by both templates ───────────────── */
+function CaseHeader({ project, intro }: { project: Project; intro: string }) {
   return (
     <FadeIn>
       <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
@@ -199,51 +310,16 @@ function CaseHeader({ project, intro }: { project: Project; intro: string }) {
       </nav>
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <h1 className="display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] text-ink">
+          <h1 className="mega text-[clamp(3.2rem,10vw,9rem)] text-ink">
             {project.title}
+            <span className="text-accent">.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-snug text-ink sm:text-2xl">
+          <p className="display mt-8 max-w-2xl text-2xl leading-[1.08] text-ink sm:text-4xl">
             {project.headline}
           </p>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink2">{intro}</p>
         </div>
-        <dl className="grid content-start gap-5 border-t border-line pt-5 text-[15px] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
-          {credit && (
-            <div>
-              <dt className="eyebrow">Credit</dt>
-              <dd className="mt-1.5 text-ink">{credit}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="eyebrow">Client</dt>
-            <dd className="mt-1.5 text-ink2">
-              {project.client}
-              <span className="text-dim"> · {project.year}</span>
-            </dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Delivered</dt>
-            <dd className="mt-1.5">
-              <ul className="grid gap-1 text-ink2">
-                {project.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-          {project.url && (
-            <div>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/70 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
-              >
-                Visit the live site ↗
-              </a>
-            </div>
-          )}
-        </dl>
+        <CaseFacts project={project} className="hidden border-l border-line pl-8 pt-1 lg:col-span-4 lg:grid" />
       </div>
     </FadeIn>
   );
@@ -255,45 +331,106 @@ function CaseStudyView({ project }: { project: Project }) {
   let n = 0;
   const num = () => String(++n).padStart(2, "0");
   // Lead artwork: the wide cover board, right after the header.
-  const lead: ImageAsset[] = project.coverImage
-    ? [{ src: project.coverImage, label: `${project.title}: selected work`, aspect: "wide" }]
-    : [];
+  // The December cases open on a banner in the client's own colour with
+  // three posters fanned on it. Older cases keep their wide cover board.
+  const banner = project.tile?.fan && !project.showcase ? project.tile : undefined;
+  const lead: ImageAsset[] =
+    !banner && project.coverImage
+      ? [{ src: project.coverImage, label: `${project.title}: selected work`, aspect: "wide" }]
+      : [];
 
   return (
     <article className="mx-auto max-w-[1240px] px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
       <CaseHeader project={project} intro={project.description} />
 
-      {lead.length > 0 && (
-        <FadeIn className="mt-12">
-          <ImageGrid images={lead} />
+      {banner?.fan && (
+        <FadeIn className="mt-10 lg:mt-14">
+          <div
+            className="tile relative aspect-[4/5] overflow-hidden rounded-xl sm:aspect-[2/1]"
+            style={{ backgroundColor: banner.bg }}
+          >
+            <div className="fan" data-wide="" aria-hidden>
+              {[banner.fan[0], banner.fan[2], banner.fan[1]].map((src, i) => (
+                <div key={src} className="fan-card" data-pos={(["l", "r", "c"] as const)[i]}>
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    priority={i === 2}
+                    sizes="(max-width: 640px) 46vw, 400px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </FadeIn>
       )}
 
+      {lead.length > 0 && (
+        <FadeIn className="mt-2 lg:mt-12">
+          <ImageGrid images={lead} />
+        </FadeIn>
+      )}
+      <CaseFacts project={project} className="mt-8 grid border-t border-line pt-6 sm:grid-cols-2 lg:hidden" />
+
       {/* Brief and my part, side by side */}
-      <FadeIn className="mt-20">
+      <FadeIn className="mt-16 sm:mt-20">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHead n={num()} title="The brief" />
-            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink2">{cs.problem}</p>
+            {cs.context && (
+              <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink">{cs.context}</p>
+            )}
+            <p className={`${cs.context ? "mt-4" : "mt-6"} max-w-[62ch] text-lg leading-relaxed text-ink2`}>
+              {cs.problem}
+            </p>
           </div>
           <div>
             <SectionHead n={num()} title="My part" />
-            <ul className="mt-6 grid max-w-[62ch] gap-3">
-              {cs.role.map((r) => (
-                <li key={r} className="flex gap-3 text-lg leading-relaxed text-ink2">
-                  <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
-                  {r}
-                </li>
-              ))}
-            </ul>
+            <Bullets items={cs.role} large />
           </div>
         </div>
       </FadeIn>
 
-      {cs.strategy && (
+      {(cs.objectives || cs.constraints) && (
+        <FadeIn className="mt-12">
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-2 lg:[&>div:only-child]:col-span-2">
+            {cs.objectives && (
+              <div className="bg-surface p-6 sm:p-8">
+                <h2 className="eyebrow">Goals</h2>
+                <Bullets items={cs.objectives} />
+              </div>
+            )}
+            {cs.constraints && (
+              <div className="bg-surface p-6 sm:p-8">
+                <h2 className="eyebrow">Fixed limits</h2>
+                <Bullets items={cs.constraints} />
+              </div>
+            )}
+          </div>
+        </FadeIn>
+      )}
+
+      {(cs.strategy || cs.decisions) && (
         <FadeIn className="mt-16">
-          <SectionHead n={num()} title="Approach" />
-          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink2">{cs.strategy}</p>
+          <SectionHead n={num()} title={cs.decisions ? "Approach and decisions" : "Approach"} />
+          {cs.strategy && (
+            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink2">{cs.strategy}</p>
+          )}
+          {cs.decisions && (
+            <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+              {cs.decisions.map((d, i) => (
+                <li key={d.title} className="bg-surface p-6 sm:p-7">
+                  <p className="font-mono text-xs text-accent">Decision {i + 1}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink">
+                    {d.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-ink2">{d.body}</p>
+                </li>
+              ))}
+            </ol>
+          )}
         </FadeIn>
       )}
 
@@ -319,7 +456,7 @@ function CaseStudyView({ project }: { project: Project }) {
           {section.images && <ImageGrid images={section.images} />}
           {section.videos && (
             <>
-              <p className="eyebrow mt-10">Animated stories · tap to play, no sound</p>
+              <p className="eyebrow mt-10">Motion · tap to play, no sound</p>
               <VideoRow videos={section.videos} />
             </>
           )}
@@ -329,10 +466,26 @@ function CaseStudyView({ project }: { project: Project }) {
       {cs.outcome && (
         <FadeIn className="mt-16">
           <div className="rounded-2xl border border-line bg-surface p-7 sm:p-10">
-            <p className="eyebrow">Delivered</p>
+            <h2 className="eyebrow">Outcome</h2>
             <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink">
               {cs.outcome.body}
             </p>
+            {cs.outcome.facts && (
+              <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                {cs.outcome.facts.map((f, i, all) => (
+                  <li
+                    key={f}
+                    className={`bg-bg px-4 py-3.5 text-[15px] leading-snug text-ink ${
+                      i === all.length - 1
+                        ? `${all.length % 2 ? "sm:col-span-2" : ""} ${FACT_SPAN[4 - ((all.length - 1) % 4)]}`
+                        : ""
+                    }`}
+                  >
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            )}
             {cs.outcome.liveUrl && (
               <a
                 href={cs.outcome.liveUrl}
@@ -358,6 +511,7 @@ function GalleryView({ project }: { project: Project }) {
   return (
     <article className="mx-auto max-w-[1240px] px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
       <CaseHeader project={project} intro={g.context} />
+      <CaseFacts project={project} className="mt-8 grid border-t border-line pt-6 sm:grid-cols-2 lg:hidden" />
 
       {isProject && project.coverImage && (
         <FadeIn className="mt-12">
@@ -424,11 +578,9 @@ export default async function ProjectPage({
       </div>
       <CTABand
         heading={
-          project.type === "product"
-            ? "Want a designer who can build, too?"
-            : project.type === "case-study"
-              ? "Want work like this on your team or your business?"
-              : "Need this kind of craft on your brand?"
+          project.type === "case-study"
+            ? "Want work like this on your team?"
+            : "Need this kind of work on your brand?"
         }
       />
     </>

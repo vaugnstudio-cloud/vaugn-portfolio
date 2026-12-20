@@ -273,7 +273,7 @@ export const COMPARE_ROWS: { label: string; values: [string, string, string, str
 export const BUSINESS_FAQS = [
   {
     q: "You are in the Philippines. Does that work?",
-    a: "Yes. I work with Australian businesses every day through my agency. My hours (GMT+8) overlap Australian business hours and US mornings.",
+    a: "Yes. I work with Australian businesses every day through the agency I work for. My hours (GMT+8) overlap Australian business hours and US mornings.",
   },
   {
     q: "Do you write the words too?",

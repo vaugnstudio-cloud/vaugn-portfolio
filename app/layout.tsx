@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { SITE_URL, EMAIL } from "@/data/site";
+import { SITE_URL, EMAIL, LINKEDIN_URL } from "@/data/site";
 
-// Display: grotesk with optical sizing (November 2026 "proof sheet" direction)
+// Display: grotesk with optical sizing, the same face as the business card
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
@@ -25,9 +25,9 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const titleDefault = "Vaugn Almeida, Senior Brand & Web Designer";
+const titleDefault = "Vaugn Almeida, Senior Graphic Designer";
 const description =
-  "Senior Brand & Web Designer. Senior Graphic Designer at Your SocialChef, an Australian agency, and designer of websites for direct clients in Framer. Campaign graphics, brand guides and websites. Open to senior roles and select client projects.";
+  "Senior Graphic Designer at Your SocialChef, an Australian marketing agency. Campaign, social and marketing design for hospitality and service brands: social posts, ad graphics, print, animated stories and web pages. Remote from the Philippines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,26 +37,27 @@ export const metadata: Metadata = {
   },
   description,
   keywords: [
-    "senior brand designer",
-    "senior web designer",
-    "brand designer",
-    "web designer",
-    "product designer",
-    "design systems",
-    "design portfolio",
-    "healthcare web designer",
-    "hospitality branding",
+    "senior graphic designer",
+    "marketing designer",
+    "digital designer",
+    "social media designer",
+    "campaign design",
+    "paid social ad creative",
+    "Google ad graphics",
+    "hospitality marketing design",
     "restaurant marketing design",
-    "Framer designer",
-    "brand identity",
-    "freelance designer",
+    "remote graphic designer Philippines",
+    "Figma",
+    "Adobe Creative Cloud",
   ],
+  authors: [{ name: "Vaugn Jasper Almeida", url: SITE_URL }],
   openGraph: {
     title: titleDefault,
     description,
     url: SITE_URL,
     siteName: "Vaugn Almeida",
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
@@ -70,18 +71,25 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Vaugn Jasper Almeida",
-  jobTitle: "Senior Brand & Web Designer",
+  jobTitle: "Senior Graphic Designer",
+  description:
+    "Senior Graphic Designer. Campaign, social and marketing design for hospitality and service brands.",
   email: `mailto:${EMAIL}`,
   url: SITE_URL,
+  sameAs: [LINKEDIN_URL],
+  worksFor: { "@type": "Organization", name: "Your SocialChef" },
+  address: { "@type": "PostalAddress", addressCountry: "PH" },
   knowsAbout: [
-    "Brand identity design",
-    "Web design",
-    "Product design",
-    "Design systems",
-    "Healthcare marketing",
+    "Graphic design",
+    "Campaign design",
+    "Social media design",
+    "Paid social and Google ad creative",
+    "Print production",
+    "Motion graphics",
+    "Web page design",
     "Hospitality marketing",
-    "Framer",
     "Figma",
+    "Adobe Creative Cloud",
   ],
 };
 
@@ -97,13 +105,6 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} ${plexMono.variable}`}
     >
       <body className="flex min-h-screen flex-col">
-        {/* Theme init before paint: light is default, dark persists via localStorage */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}',
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
