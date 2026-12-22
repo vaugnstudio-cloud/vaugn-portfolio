@@ -500,7 +500,7 @@ export const decemberCases: Project[] = [
       problem:
         "The owner had decal designs and an A1 poster layout, but only as small files. They had to be rebuilt at full print size, fast, and then the same message had to run online.",
       objectives: [
-        "Get four window decals and two posters to the printer on time",
+        "Get four window decals, an A1 poster and a square poster to the printer on time",
         "Match the owner's designs, not reinterpret them",
         "Carry one Christmas look across print, social, ads and the website",
       ],

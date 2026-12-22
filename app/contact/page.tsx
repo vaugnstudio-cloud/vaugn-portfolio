@@ -86,7 +86,7 @@ export default function ContactPage() {
               download="Vaugn-Almeida-Portfolio.pdf"
               className="mt-4 inline-block text-sm text-ink2 underline decoration-line underline-offset-4 hover:text-ink"
             >
-              Portfolio as a PDF, for upload forms (2.4 MB)
+              Portfolio as a PDF, for upload forms (4.4 MB)
             </a>
           </div>
 
